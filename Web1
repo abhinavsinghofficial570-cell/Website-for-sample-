@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VELORA Luxury Stays - Discover extraordinary stays, beautiful rooms and unforgettable experiences.">
+<title>VELORA — Beyond Ordinary Stays</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#18231f;
+  --green:#304a3d;
+  --cream:#f6f3ec;
+  --gold:#b89a67;
+  --white:#fff;
+  --muted:#a6aaa3;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+html {scroll-behavior:smooth;}
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit;}
+button,input,select,textarea {font:inherit;}
+img {display:block;width:100%;object-fit:cover;}
+
+.container {
+  width:min(1200px,90%);
+  margin:auto;
+}
+
+.serif {font-family:'Playfair Display',serif;}
+
+.topbar {
+  position:fixed;
+  top:0;left:0;width:100%;
+  z-index:1000;
+  padding:24px 0;
+  color:white;
+  transition:.35s ease;
+}
+
+.topbar.scrolled {
+  background:rgba(24,35,31,.96);
+  padding:15px 0;
+  backdrop-filter:blur(15px);
+}
+
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  letter-spacing:5px;
+  font-weight:600;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:34px;
+  list-style:none;
+}
+
+.nav-links a {
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--gold);}
+
+.nav-btn,.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--gold);
+  padding:14px 23px;
+  color:white;
+  background:transparent;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-size:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-btn:hover,.primary-btn:hover {
+  background:var(--gold);
+  color:var(--dark);
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(9,19,15,.72),rgba(9,19,15,.08)),
+  url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=90')
+  center/cover no-repeat;
+  background-attachment:fixed;
+}
+
+.hero-content {
+  max-width:760px;
+  padding-top:70px;
+  animation:heroIn 1.1s ease both;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(55px,8vw,105px);
+  font-weight:400;
+  line-height:1.05;
+  margin-bottom:24px;
+}
+
+.hero h1 span {font-style:italic;color:#d8c7a7;}
+
+.hero p {
+  max-width:430px;
+  line-height:1.9;
+  color:#e2e3dd;
+  font-size:14px;
+  margin-bottom:34px;
+}
+
+.hero-bottom {
+  position:absolute;
+  bottom:35px;
+  left:5%;
+  right:5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.scroll-line {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.scroll-line:before {
+  content:'';
+  width:50px;height:1px;
+  background:var(--gold);
+}
+
+section {padding:110px 0;}
+
+.section-label {
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#9a8059;
+  margin-bottom:20px;
+}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,65px);
+  font-weight:400;
+  line-height:1.15;
+}
+
+.intro-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:90px;
+  align-items:center;
+}
+
+.intro-copy p {
+  color:#747a72;
+  line-height:2;
+  font-size:14px;
+  margin:24px 0;
+}
+
+.intro-image {
+  height:520px;
+  overflow:hidden;
+}
+
+.intro-image img {
+  height:100%;
+  transition:transform 1s ease;
+}
+
+.intro-image:hover img {transform:scale(1.06);}
+
+.text-link {
+  display:inline-block;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:9px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+}
+
+.rooms {
+  background:var(--dark);
+  color:white;
+}
+
+.rooms-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:55px;
+  gap:25px;
+}
+
+.room-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.room-card {overflow:hidden;}
+
+.room-img {
+  height:330px;
+  overflow:hidden;
+}
+
+.room-img img {
+  height:100%;
+  transition:transform .8s;
+}
+
+.room-card:hover img {transform:scale(1.08);}
+
+.room-info {padding:24px 0;}
+
+.room-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.room-info p {
+  font-size:12px;
+  line-height:1.8;
+  color:#adb5ad;
+  margin-bottom:20px;
+}
+
+.room-info a {
+  color:var(--gold);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.experience {
+  background:#e9e7df;
+}
+
+.experience-grid {
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:85px;
+  align-items:center;
+}
+
+.experience-image {
+  height:580px;
+  overflow:hidden;
+}
+
+.experience-image img {
+  height:100%;
+  transition:transform 1s;
+}
+
+.experience-image:hover img {transform:scale(1.04);}
+
+.experience-list {margin-top:35px;}
+
+.experience-item {
+  display:flex;
+  gap:20px;
+  padding:20px 0;
+  border-bottom:1px solid #d3d0c7;
+}
+
+.experience-number {color:var(--gold);font-size:12px;}
+
+.experience-item h3 {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:400;
+  margin-bottom:8px;
+}
+
+.experience-item p {
+  color:#777c74;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.gallery {background:var(--cream);}
+
+.gallery-header {
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  grid-template-rows:250px 250px;
+  gap:14px;
+}
+
+.gallery-grid img {
+  height:100%;
+  transition:transform .6s;
+}
+
+.gallery-grid a {overflow:hidden;}
+.gallery-grid a:hover img {transform:scale(1.06);}
+.gallery-grid a:first-child {grid-row:span 2;}
+
+.cta {
+  position:relative;
+  text-align:center;
+  color:white;
+  background:
+  linear-gradient(rgba(16,30,24,.68),rgba(16,30,24,.78)),
+  url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85')
+  center/cover fixed;
+  padding:140px 0;
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(40px,6vw,72px);
+  margin-bottom:20px;
+}
+
+.cta p {
+  color:#ddd;
+  font-size:13px;
+  margin-bottom:32px;
+}
+
+.booking {background:var(--cream);}
+
+.booking-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+}
+
+.booking-copy p {
+  color:#777c74;
+  line-height:2;
+  margin-top:25px;
+  font-size:14px;
+}
+
+.booking-form {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.field {display:flex;flex-direction:column;gap:9px;}
+.field.full {grid-column:1/-1;}
+
+.field label {
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.field input,.field select,.field textarea {
+  padding:15px;
+  border:1px solid #d9d6ce;
+  background:transparent;
+  color:var(--dark);
+  outline:none;
+  width:100%;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--gold);
+}
+
+.booking-form .primary-btn {
+  color:var(--dark);
+  border-color:var(--dark);
+}
+
+.booking-form .primary-btn:hover {color:white;background:var(--dark);}
+
+.footer {
+  background:var(--dark);
+  color:white;
+  padding:65px 0 25px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:45px;
+  padding-bottom:55px;
+}
+
+.footer-about p {
+  color:#aab1a9;
+  font-size:12px;
+  line-height:2;
+  max-width:300px;
+  margin-top:20px;
+}
+
+.footer h4 {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+.footer ul {list-style:none;}
+.footer li {margin-bottom:13px;}
+.footer li a,.footer li {
+  color:#b9beb7;
+  font-size:12px;
+}
+
+.footer a:hover {color:var(--gold);}
+
+.footer-bottom {
+  border-top:1px solid #35433b;
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  color:#89948b;
+  font-size:10px;
+}
+
+.whatsapp {
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:900;
+  width:55px;height:55px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  background:#25d366;
+  color:white;
+  font-size:25px;
+  box-shadow:0 5px 25px #0003;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes heroIn {
+  from {opacity:0;transform:translateY(30px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:850px) {
+  .nav-links {
+    position:absolute;
+    top:100%;left:0;
+    width:100%;
+    background:var(--dark);
+    display:none;
+    flex-direction:column;
+    padding:30px;
+    gap:25px;
+  }
+  .nav-links.active {display:flex;}
+  .menu-toggle {display:block;}
+  .nav-btn {display:none;}
+  .intro-grid,.experience-grid,.booking-grid {
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  .intro-image,.experience-image {height:400px;}
+  .room-grid {grid-template-columns:1fr 1fr;}
+  .footer-grid {grid-template-columns:1fr 1fr;}
+  .hero {background-attachment:scroll;}
+  .cta {background-attachment:scroll;}
+}
+
+@media(max-width:560px) {
+  section {padding:75px 0;}
+  .logo {font-size:23px;}
+  .hero {min-height:90vh;}
+  .hero h1 {font-size:57px;}
+  .hero-bottom {font-size:8px;}
+  .room-grid {grid-template-columns:1fr;}
+  .room-img {height:300px;}
+  .rooms-header {align-items:start;flex-direction:column;}
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:180px 180px 180px;
+  }
+  .gallery-grid a:first-child {grid-row:span 2;}
+  .booking-form {grid-template-columns:1fr;}
+  .field.full {grid-column:auto;}
+  .footer-grid {grid-template-columns:1fr 1fr;gap:30px;}
+  .footer-bottom {gap:15px;flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="container nav">
+    <a href="#home" class="logo">VELORA.</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#rooms">Suites</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking">Contact</a></li>
+    </ul>
+
+    <a class="nav-btn" href="#booking">Reserve Your Stay</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">A world away from ordinary</div>
+      <h1>Stay beyond <span>ordinary.</span></h1>
+      <p>
+        Discover a quieter kind of luxury. Beautiful spaces,
+        thoughtful experiences and moments that stay with you forever.
+      </p>
+      <a href="#rooms" class="primary-btn">Discover Our Stays ↗</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <span>VELORA PRIVATE COLLECTION</span>
+    <span class="scroll-line">Scroll to explore</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container intro-grid">
+    <div class="intro-copy reveal">
+      <div class="section-label">01 / Our philosophy</div>
+      <h2 class="section-title">More than a place to stay. A feeling to remember.</h2>
+      <p>
+        At VELORA, we believe the best journeys are not measured in
+        miles, but in moments. Every detail is designed to create
+        a beautiful balance between nature, comfort and understated luxury.
+      </p>
+      <a href="#experience" class="text-link">Discover our philosophy ↗</a>
+    </div>
+
+    <div class="intro-image reveal">
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85"
+      alt="Beautiful luxury hotel interior">
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="container">
+    <div class="rooms-header reveal">
+      <div>
+        <div class="section-label">02 / The collection</div>
+        <h2 class="section-title">Spaces to <i>unwind.</i></h2>
+      </div>
+      <a href="#booking" class="text-link">Explore availability ↗</a>
+    </div>
+
+    <div class="room-grid">
+      <article class="room-card reveal">
+        <div class="room-img">
+          <img loading="lazy"
+          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+          alt="Luxury deluxe room">
+        </div>
+        <div class="room-info">
+          <h3>The Deluxe Room</h3>
+          <p>A peaceful retreat with elegant interiors and thoughtful details.</p>
+          <a href="#booking">Enquire about this room ↗</a>
+        </div>
+      </article>
+
+      <article class="room-card reveal">
+        <div class="room-img">
+          <img loading="lazy"
+          src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+          alt="Luxury suite interior">
+        </div>
+        <div class="room-info">
+          <h3>The Signature Suite</h3>
+          <p>Generous spaces, refined comfort and a beautiful atmosphere.</p>
+          <a href="#booking">Enquire about this room ↗</a>
+        </div>
+      </article>
+
+      <article class="room-card reveal">
+        <div class="room-img">
+          <img loading="lazy"
+          src="https://images.unsplash.com/photo-1615571022210-3bfc8a8f5c3e?auto=format&fit=crop&w=900&q=85"
+          alt="Luxury private villa">
+        </div>
+        <div class="room-info">
+          <h3>The Private Villa</h3>
+          <p>Your own peaceful escape, surrounded by beautiful design.</p>
+          <a href="#booking">Enquire about this room ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="container experience-grid">
+    <div class="experience-image reveal">
+      <img loading="lazy"
+      src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1100&q=85"
+      alt="Luxury swimming pool experience">
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">03 / The experience</div>
+      <h2 class="section-title">Find your own kind of escape.</h2>
+
+      <div class="experience-list">
+        <div class="experience-item">
+          <span class="experience-number">01</span>
+          <div>
+            <h3>Slow mornings</h3>
+            <p>Take your time and enjoy peaceful mornings in beautiful surroundings.</p>
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <span class="experience-number">02</span>
+          <div>
+            <h3>Wellness & relaxation</h3>
+            <p>Rediscover balance with relaxing spaces and rejuvenating experiences.</p>
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <span class="experience-number">03</span>
+          <div>
+            <h3>Dining experiences</h3>
+            <p>Discover memorable flavours and thoughtfully prepared meals.</p>
+          </div>
+        </div>
+
+        <div class="experience-item">
+          <span class="experience-number">04</span>
+          <div>
+            <h3>Moments together</h3>
+            <p>Make room for meaningful moments with the people you love.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="section-label">04 / Visual journal</div>
+      <h2 class="section-title">A glimpse of VELORA.</h2>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <a href="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=90" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85" alt="Resort exterior">
+      </a>
+      <a href="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=700&q=85" alt="Swimming pool">
+      </a>
+      <a href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85" alt="Modern architecture">
+      </a>
+      <a href="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=85" alt="Luxury hotel">
+      </a>
+      <a href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noopener">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=85" alt="Fine dining">
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container reveal">
+    <div class="section-label">Your next chapter begins here</div>
+    <h2>Some places simply stay with you.</h2>
+    <p>Make space for a different kind of getaway.</p>
+    <a href="#booking" class="primary-btn">Plan Your Stay ↗</a>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container booking-grid">
+    <div class="booking-copy reveal">
+      <div class="section-label">05 / Reservations</div>
+      <h2 class="section-title">Let's plan something beautiful.</h2>
+      <p>
+        Tell us a little about your upcoming visit.
+        Our reservations team will be happy to help you
+        find the right experience.
+      </p>
+    </div>
+
+    <form class="booking-form reveal" id="bookingForm">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" placeholder="Full name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone / WhatsApp</label>
+        <input id="phone" name="phone" type="tel" placeholder="+91..." required>
+      </div>
+
+      <div class="field">
+        <label for="arrival">Check in</label>
+        <input id="arrival" name="arrival" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="departure">Check out</label>
+        <input id="departure" name="departure" type="date" required>
+      </div>
+
+      <div class="field full">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option>1 Guest</option>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5+ Guests</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="3" placeholder="Tell us about your plans..."></textarea>
+      </div>
+
+      <div class="field full">
+        <button class="primary-btn" type="submit">Send Booking Enquiry ↗</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#home" class="logo">VELORA.</a>
+        <p>
+          A thoughtfully curated collection of beautiful stays,
+          meaningful experiences and unforgettable moments.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#rooms">Suites</a></li>
+          <li><a href="#experience">Experiences</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#booking">Reservations</a></li>
+          <li><a href="#booking">Contact</a></li>
+          <li><a href="#home">Our Collection</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook ↗</a></li>
+          <li><a href="mailto:hello@yourhotel.com">Email us ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VELORA. All rights reserved.</span>
+      <span>Designed for beautiful experiences.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Replace the number with the business WhatsApp number -->
+<a class="whatsapp"
+href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay."
+target="_blank" rel="noopener" aria-label="WhatsApp us">◉</a>
+
+<script>
+const topbar = document.getElementById('topbar');
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  topbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  menuToggle.textContent =
+    navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.textContent = '☰';
+  });
+});
+
+// Scroll reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+// Booking form validation and WhatsApp enquiry
+const bookingForm = document.getElementById('bookingForm');
+
+bookingForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const data = new FormData(bookingForm);
+  const arrival = new Date(data.get('arrival'));
+  const departure = new Date(data.get('departure'));
+
+  if (departure <= arrival) {
+    alert('Check-out must be after check-in.');
+    return;
+  }
+
+  const message =
+`Hello VELORA! I would like to enquire about a booking.
+
+Name: ${data.get('name')}
+Phone: ${data.get('phone')}
+Check-in: ${data.get('arrival')}
+Check-out: ${data.get('departure')}
+Guests: ${data.get('guests')}
+Message: ${data.get('message')}`;
+
+  // Replace with the actual hotel WhatsApp number.
+  const hotelNumber = '919876543210';
+
+  window.open(
+    'https://wa.me/' + hotelNumber + '?text=' +
+    encodeURIComponent(message),
+    '_blank'
+  );
+});
+
+// Prevent selecting a past check-in date
+const arrivalInput = document.getElementById('arrival');
+const departureInput = document.getElementById('departure');
+
+const today = new Date();
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth()+1).padStart(2,'0'),
+  String(today.getDate()).padStart(2,'0')
+].join('-');
+
+arrivalInput.min = localToday;
+departureInput.min = localToday;
+
+arrivalInput.addEventListener('change', () => {
+  departureInput.min = arrivalInput.value;
+  if (departureInput.value &&
+      departureInput.value <= arrivalInput.value) {
+    departureInput.value = '';
+  }
+});
+</script>
+
+</body>
+</html>
